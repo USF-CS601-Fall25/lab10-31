@@ -1,0 +1,22 @@
+For problem 1, you need to complete the MovieServer exercise from Friday lab.
+
+Fill in code in the MovieServer class that represents a server that runs on the localhost and listens to requests from clients on port 6500,
+and responds to HTTP requests, where the first line in the header of the request looks like this
+
+GET /movies HTTP/1.1
+
+The response sent by the server should be in the following format (header, empty line, body of the response containing the json):
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: contentLengthInBytes
+
+{"movies":[{"name":"Inception","director":"Christopher Nolan","year":2010},{"name":"Titanic","director":"James Cameron","year":1997},{"name":"The Godfather","director":"Francis Ford Coppola","year":1972}]}
+
+"contentLengthInBytes" should be replaced with the number of bytes in the returned json string.
+Please note that there is an empty line between the header of the response and the json with movies.
+
+You must implement this server from scratch using sockets.
+
+Test your server by opening the browser and going to http://localhost:6500/movies
+When you type this URL, the browser will automatically send an HTTP GET request (GET /movies HTTP/1.1) to the Movie server,
+and you should see the response (json with movies) in the browser. The browser will not show the header, only the json.

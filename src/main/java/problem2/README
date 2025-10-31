@@ -1,0 +1,26 @@
+For problem 2, change the MovieServer from problem 1 to accept a parameter.
+The client should be able to send the request as following:
+GET /movies?search=inception HTTP/1.1
+
+and receive the response in the following format:
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: contentLengthInBytes
+
+{"movies": [{"name": "Inception", "director": "Christopher Nolan", "year": 2010}]}
+
+In this example, the user passed a "search" parameter (equal to the word "inception"),
+so the server returned a json file with the movie(s) that contain this word in the title.
+
+How can you extract the parameter from the request?
+Split by space first, then split "/movies?search=inception" by "?" and then by =.
+If the movie title contains a space, the browser will convert it to %20, for instance
+The%20Godfather
+When you process the request, convert it back to " ".
+
+In general, we can send multiple parameters in the HTTP GET request, in the query string of the URL:
+GET /courses?name1=value1&name2=value2
+HTTP/1.1
+Host: www.cooluniversity.edu
+
+Time permitting, you can add another parameter if you would like (such as the max number of movies to return that matches the search criteria).
